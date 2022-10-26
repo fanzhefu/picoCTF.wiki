@@ -19,13 +19,13 @@ C = ciphertext
 p and q = prime numbers
 n = p * q
 phi = (p-1) * (q-1)
-e = some number that 1 < e < phi and gcd(e,phi) == 1 
+e = some number that 1 < e < phi and greatest common divisor gcd(e,phi) == 1 
 d = e^(-1) mod phi
 
-1 .find p and q on http://http://factordb.com/
+1 .find p and q on http://factordb.com/
 n = 2159947535959146091116171018558446546179 * 658558036833541874645521278345168572231473 
 
-2. 
+2. python3 solve.py 
 from Crypto.Util.number import inverse, long_to_bytes
 
 c = 843044897663847841476319711639772861390329326681532977209935413827620909782846667
@@ -37,7 +37,7 @@ q = 658558036833541874645521278345168572231473
 phi = (p-1)*(q-1)
 
 d = inverse(e, phi)
-
+#(c**d % 5)
 m = pow(c,d,n)
 
 print(long_to_bytes(m))
