@@ -22,7 +22,7 @@ phi = (p-1) * (q-1)
 e = some number that 1 < e < phi and greatest common divisor gcd(e,phi) == 1 
 d = e^(-1) mod phi
 
-1 .find p and q on http://factordb.com/
+1 .find p and q on http://factordb.com/ https://www.alpertron.com.ar/ECM.HTM
 n =  1461849912200000206276283741896701133693 * 431899300006243611356963607089521499045809
 
 2. python3 solve.py 
@@ -41,3 +41,30 @@ d = inverse(e, phi)
 m = pow(c,d,n)
 
 print(long_to_bytes(m))
+
+""" """
+# all prime factors
+pq = [1899107986527483535344517113948531328331, 674357869540600933870145899564746495319033]
+# n
+n = 1280678415822214057864524798453297819181910621573945477544758171055968245116423923
+# e
+e = 65537
+# cipher text
+ct = 62324783949134119159408816513334912534343517300880137691662780895409992760262021
+
+# start value for phi(n)
+phi = 1
+# loop through prime factors and multiply them together with (factor-1)*(nextFactor-1)...
+for x in pq:
+	phi = phi * (x-1)
+
+# inverse pow (3.8+ syntax, for previous versions of python use gmpy2.invert)
+d = pow(e, -1, phi)
+
+# solve for the answer
+ans = pow(ct, d, n)
+
+# print the answer
+print(bytes.fromhex(hex(ans)[2:]).decode('ascii'))
+print(bytearray.fromhex(hex(ans)[2:]).decode('ascii'))
+
