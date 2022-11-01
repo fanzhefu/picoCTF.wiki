@@ -21,6 +21,10 @@ n = p * q
 phi = (p-1) * (q-1)
 e = some number that 1 < e < phi and greatest common divisor gcd(e,phi) == 1 
 d = e^(-1) mod phi
+public key:(n,e) 
+private key:(n,d)
+encrypt: c=m**e mod n (m<n)
+decrypt: m = c**d mod n
 
 1 .find p and q on http://factordb.com/ https://www.alpertron.com.ar/ECM.HTM
 n =  1461849912200000206276283741896701133693 * 431899300006243611356963607089521499045809
@@ -70,6 +74,7 @@ print(bytes.fromhex(hex(ans)[2:]).decode('ascii'))
 print(bytearray.fromhex(hex(ans)[2:]).decode('ascii'))
 
 """ """
+<pre><code>
 from factordb.factordb import FactorDB
 import gmpy2
 
@@ -84,5 +89,6 @@ ph = (p-1)*(q-1)
 d = gmpy2.invert(e, ph)
 plaintext = pow(c, d, n)
 print("Flag: {}".format(bytearray.fromhex(format(plaintext, 'x')).decode()))
+</code></pre>
 """ """
 https://github.com/RsaCtfTool/RsaCtfTool
