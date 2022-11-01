@@ -3,7 +3,7 @@ Description
 
 What happens if you have a small exponent? There is a twist though, we padded the plaintext so that (M ** e) is just barely larger than N. Let's decrypt this: [ciphertext](https://mercury.picoctf.net/static/81689952b7442c3e23a9f703198c0a4c/ciphertext)
 
-
+<pre><code>
 from decimal import *
 from tqdm import tqdm
 
@@ -41,3 +41,4 @@ getcontext().prec = 700
 m = pow(padding * N + c, 1 / e)
 m_ascii = int_to_ascii(m)
 print("Flag: %s" % m_ascii.strip())
+</code></pre>
